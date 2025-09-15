@@ -1,0 +1,1 @@
+export const colorPrimary = '#E62F36';

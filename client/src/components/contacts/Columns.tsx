@@ -1,0 +1,16 @@
+export const CONTACT_COLUMNS = [
+  { title: 'Name',  key: 'first_name' },
+  { title: 'Salutation', key: 'salutation' },
+  { title: 'Contact Owner', key: 'contact_owner' },
+  { title: 'Primary Contact', key: 'primary_contact' },
+  { title: 'Middle Name', dataIndex: 'middle_name', key: 'middle_name' },
+  { title: 'Suffix', dataIndex: 'suffix', key: 'suffix' },
+  { title: 'Account Name', dataIndex: 'account_name', key: 'account_name' },
+  { title: 'Supportal Account', key: 'supportal_account', },
+  { title: 'Username', dataIndex: 'username', key: 'username' },
+  { title: 'Title', dataIndex: 'title', key: 'title' },
+  { title: 'Phone', dataIndex: 'phone', key: 'phone' },
+  { title: 'Role / Position', dataIndex: 'role_position', key: 'role_position' },
+  { title: 'Mobile', dataIndex: 'mobile', key: 'mobile' },
+  { title: "Action", key: "action" },
+];

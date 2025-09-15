@@ -1,0 +1,5 @@
+[
+  { "id": 1, "title": "New user registered", "time": "2m ago" },
+  { "id": 2, "title": "Server restarted", "time": "10m ago" },
+  { "id": 3, "title": "Password changed", "time": "1h ago" }
+]

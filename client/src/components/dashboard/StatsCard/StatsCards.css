@@ -1,0 +1,58 @@
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  width: 100%;
+}
+
+.stats-card {
+  border-radius: 16px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  color: #fff !important;
+  transition: transform 0.2s ease;
+}
+
+.stats-card:hover {
+  transform: translateY(-4px);
+}
+
+.stats-icon {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  padding: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+}
+
+.stats-title {
+  text-transform: capitalize;
+  font-size: 16px;
+  font-weight: 500;
+  color: #fff !important;
+}
+
+.stats-value {
+  margin: 0 !important;
+  font-weight: 700 !important;
+  color: #fff !important;
+}
+
+/* 🎨 Gradient backgrounds */
+.gradient-blue {
+  background: linear-gradient(135deg, #3b82f6, #06b6d4);
+}
+
+.gradient-orange {
+  background: linear-gradient(135deg, #f97316, #f59e0b);
+}
+
+.gradient-green {
+  background: linear-gradient(135deg, #10b981, #22c55e);
+}
+
+.gradient-purple {
+  background: linear-gradient(135deg, #8b5cf6, #ec4899);
+}
