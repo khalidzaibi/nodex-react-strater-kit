@@ -3,6 +3,9 @@ node_modules/
 client/node_modules/
 server/node_modules/
 
+# remove package JSON lock
+client/package-lock.json
+server/package-lock.json
 # Environment files (ignore in both client & server)
 .env
 .env.local
