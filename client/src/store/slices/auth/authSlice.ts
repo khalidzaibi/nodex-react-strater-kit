@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { AuthState, User } from './authTypes';
-import { login, fetchUser } from './authThunks';
+import { login, fetchUser, logout } from './authThunks';
 
 const initialState: AuthState = {
   token: localStorage.getItem('token') || null,
@@ -16,12 +16,12 @@ const authSlice = createSlice({
   name: 'auth',
   initialState,
   reducers: {
-    logout: (state) => {
-      state.token = null;
-      state.user = null;
-      localStorage.removeItem('token');
-      localStorage.removeItem('user');
-    },
+    // logout: (state) => {
+    //   state.token = null;
+    //   state.user = null;
+    //   localStorage.removeItem('token');
+    //   localStorage.removeItem('user');
+    // },
   },
   extraReducers: (builder) => {
     builder
@@ -52,9 +52,18 @@ const authSlice = createSlice({
       }).addCase(fetchUser.rejected, (state) => {
         state.loading = false;
         state.user = null;
+      })
+      .addCase(logout.pending, (state) => {
+      }).addCase(logout.fulfilled, (state, action: PayloadAction<any>) => {
+        state.token = null;
+        state.user = null;
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+      }).addCase(logout.rejected, (state) => {
       });
+
   },
 });
 
-export const { logout } = authSlice.actions;
+export const {  } = authSlice.actions;
 export default authSlice.reducer;

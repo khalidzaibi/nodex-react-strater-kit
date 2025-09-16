@@ -5,9 +5,16 @@ import { AuthService } from './auth.service';
 import { AuthController } from './auth.controller';
 import { UsersModule } from '../users/users.module';
 import { JwtStrategy } from './jwt.strategy';
+import { MongooseModule } from '@nestjs/mongoose';
+import { LoginActivity, LoginActivitySchema } from './schemas/login-activity.schema';
+import { ActivityService } from './activity.service';
+
 
 @Module({
   imports: [
+    MongooseModule.forFeature([
+      { name: LoginActivity.name, schema: LoginActivitySchema },
+    ]),
     UsersModule,
     ConfigModule,
     JwtModule.registerAsync({
@@ -18,7 +25,7 @@ import { JwtStrategy } from './jwt.strategy';
       }),
     }),
   ],
-  providers: [AuthService, JwtStrategy],
+  providers: [AuthService, JwtStrategy, ActivityService],
   controllers: [AuthController],
 })
 export class AuthModule {}

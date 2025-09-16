@@ -26,3 +26,13 @@ export const fetchUser = createAsyncThunk('auth/fetchUser', async ({name, newPas
     }
   }
 );
+
+// Logout thunk
+export const logout = createAsyncThunk('auth/logout', async (_, thunkAPI) => {
+    try {
+      await api.post('/auth/logout');
+    } catch (err: any) {
+      return thunkAPI.rejectWithValue(err.response?.data || 'Logout failed');
+    }
+  }
+);

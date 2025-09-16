@@ -23,6 +23,13 @@ export class User {
 
   @Prop({ type: String, enum: UserRole, default: UserRole.USER })
   role: UserRole;
+
+  @Prop({ type: String, enum: [1, 0], default: 1 })
+  status: number;
+
+  @Prop({ type: String, default: null })
+  accessToken?: string;
+
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);
@@ -42,6 +49,21 @@ UserSchema.virtual('documents', {
   foreignField: 'user',
 });
 
+// Virtual populate: link to user_access_tokens
+UserSchema.virtual('accessTokens', {
+  ref: 'UserAccessToken',
+  localField: '_id',
+  foreignField: 'user',
+});
+
+
+// Virtual populate: link to login_activities
+UserSchema.virtual('loginActivities', {
+  ref: 'LoginActivity',
+  localField: '_id',
+  foreignField: 'user',
+});
+
 // Hide passwordHash when serialized
 (UserSchema as any).methods.toJSON = function () {
   const obj = this.toObject();
@@ -54,4 +76,6 @@ export class SafeUserDto {
   email: string;
   name?: string;
   role: UserRole;
+  status: number;
+  accessToken?: string;
 }

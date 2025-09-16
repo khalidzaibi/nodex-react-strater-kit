@@ -2,7 +2,7 @@ import { Dropdown, Avatar } from 'antd';
 import { UserOutlined, LogoutOutlined } from '@ant-design/icons';
 import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
-import { logout } from '../store/slices/auth/authSlice';
+import { logout } from '../store/slices/auth/authThunks';
 
 
 export default function UserMenu() {
@@ -23,7 +23,7 @@ export default function UserMenu() {
             { type: 'divider' },
             {
             key: 'logout',
-            label: <span onClick={() => dispatch(logout())}>Logout</span>,
+            label: <span onClick={() => dispatch(logout()).unwrap()}>Logout</span>,
             icon: <LogoutOutlined />,
             },
         ],
